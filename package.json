@@ -1,0 +1,165 @@
+{
+  "name": "kiiideploy",
+  "displayName": "KiiiDeploy",
+  "description": "Publish projects to GitHub and deploy static websites from VS Code, with file review and secure authentication.",
+  "version": "0.1.4",
+  "publisher": "KaungKhantKo",
+  "author": {
+    "name": "Kaung Khant Ko"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "keywords": [
+    "github",
+    "deployment",
+    "github-pages",
+    "git",
+    "website",
+    "students"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "resources/icon.png",
+  "activationEvents": [
+    "onView:kiiideploy.home"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Inspect the project in Restricted Mode; publishing and deployment require a trusted workspace."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kiiideploy",
+          "title": "KiiiDeploy",
+          "icon": "resources/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "kiiideploy": [
+        {
+          "id": "kiiideploy.home",
+          "name": "KiiiDeploy",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kiiideploy.open",
+        "title": "KiiiDeploy: Open"
+      },
+      {
+        "command": "kiiideploy.publish",
+        "title": "KiiiDeploy: Publish to GitHub"
+      },
+      {
+        "command": "kiiideploy.deploy",
+        "title": "KiiiDeploy: Deploy Website"
+      },
+      {
+        "command": "kiiideploy.publishDeploy",
+        "title": "KiiiDeploy: Publish & Deploy"
+      },
+      {
+        "command": "kiiideploy.update",
+        "title": "KiiiDeploy: Update Website"
+      },
+      {
+        "command": "kiiideploy.settings",
+        "title": "KiiiDeploy: Settings"
+      }
+    ],
+    "configuration": {
+      "title": "KiiiDeploy",
+      "properties": {
+        "kiiideploy.defaultVisibility": {
+          "type": "string",
+          "enum": [
+            "private",
+            "public"
+          ],
+          "default": "private",
+          "description": "Default repository visibility; checked again before creation."
+        },
+        "kiiideploy.defaultBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Branch name for newly initialized repositories."
+        },
+        "kiiideploy.defaultCommitMessage": {
+          "type": "string",
+          "default": "",
+          "description": "Optional suggested message. Review it before committing."
+        },
+        "kiiideploy.autoCommitMessage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest a commit message from changes; never commit without approval."
+        },
+        "kiiideploy.autoDeploy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include a GitHub Actions push trigger for the selected branch. Does not automatically publish local changes."
+        },
+        "kiiideploy.deploymentNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show deployment completion notifications."
+        },
+        "kiiideploy.preferredProvider": {
+          "type": "string",
+          "enum": [
+            "github-pages"
+          ],
+          "default": "github-pages",
+          "description": "Supported deployment provider."
+        },
+        "kiiideploy.language": {
+          "type": "string",
+          "enum": [
+            "en"
+          ],
+          "default": "en",
+          "description": "Extension language."
+        },
+        "kiiideploy.scanMaxFiles": {
+          "type": "integer",
+          "default": 5000,
+          "minimum": 100,
+          "maximum": 20000,
+          "description": "Maximum files to review per publication. Above the limit publishing is blocked."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "vscode:prepublish": "npm run typecheck && npm run build",
+    "package": "vsce package --no-dependencies --no-rewrite-relative-links --allow-missing-repository"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.30",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}
