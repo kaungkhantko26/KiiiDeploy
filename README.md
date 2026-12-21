@@ -5,7 +5,7 @@ A VS Code extension by Kaung Khant Ko / KiiiDev for students and beginner develo
 
 ## Install
 1. Open VS Code 1.96 or newer with Git installed.
-2. Open the Extensions panel, select **… → Install from VSIX…**, and choose the supplied `kiiideploy-0.1.4.vsix`.
+2. [Download the public preview VSIX](https://github.com/kaungkhantko26/KiiiDeploy/releases/download/v0.1.4/KiiiDeploy-0.1.4.vsix) from the [GitHub release](https://github.com/kaungkhantko26/KiiiDeploy/releases/tag/v0.1.4), then open the Extensions panel, select **… → Install from VSIX…**, and choose `KiiiDeploy-0.1.4.vsix`.
 3. Select the KiiiDeploy icon in the Activity Bar. Open a local project folder and trust it only if you know its contents.
 
 ## Publish and deploy
@@ -44,6 +44,6 @@ See the packaged user guide, security policy, privacy policy, implementation pla
 `npm ci` → `npm run typecheck` → `npm test` → `npm run package`.  
 For local extension debugging, open the source folder and press F5 using the supplied Extension Development Host launch configuration. For Marketplace publishing, first register/verify the publisher identifier KaungKhantKo on the Visual Studio Marketplace, confirm the license/description and use the official VSCE publishing workflow. Do not embed a credential or commit a publishing token. Official instructions: https://code.visualstudio.com/api/working-with-extensions/publishing-extension.
 
-No extension has been published to the Marketplace by this project. The included GitHub Actions workflow builds, tests and uploads an installable VSIX as a workflow artifact, without automatically publishing it.
+Marketplace availability is separate from GitHub releases. The extension identifier is `KaungKhantKo.kiiideploy`; once available there, install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=KaungKhantKo.kiiideploy) for standard automatic updates. The included GitHub Actions workflow builds, tests and uploads an installable VSIX as a workflow artifact, without automatically publishing it.
 
 MIT © 2026 Kaung Khant Ko / KiiiDev.
